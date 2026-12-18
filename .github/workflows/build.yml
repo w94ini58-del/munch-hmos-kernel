@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-22.04
@@ -20,6 +22,7 @@ jobs:
 
       - name: 取内核源码（钉到 71b13e62f）
         run: |
+          exec > >(tee -a /tmp/build.log) 2>&1
           set -x
           base64 -d kernel.patch.gz.b64 | gunzip > kernel.patch
           wc -c kernel.patch
@@ -34,6 +37,7 @@ jobs:
 
       - name: 合成配置
         run: |
+          exec > >(tee -a /tmp/build.log) 2>&1
           set -x
           cd k
           mkdir -p out
@@ -50,13 +54,28 @@ jobs:
 
       - name: 编译
         run: |
+          exec > >(tee -a /tmp/build.log) 2>&1
+          set -o pipefail
           cd k
           make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=out -j$(nproc) \
             KCFLAGS="-Wno-error -Wno-format" Image
           ls -l out/arch/arm64/boot/Image
           sha256sum out/arch/arm64/boot/Image | tee Image.sha256
 
+      - name: 失败则把日志推进仓库（便于直接看）
+        if: failure()
+        run: |
+          mkdir -p logs
+          tail -c 40000 /tmp/build.log > logs/last-fail.log || true
+          echo "run_number=${{ github.run_number }} commit=${{ github.sha }}" >> logs/last-fail.log
+          git config user.name "build-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -f logs/last-fail.log
+          git commit -m "log: run ${{ github.run_number }} 失败日志" || true
+          git push || true
+
       - name: 归档产物
+        if: success()
         uses: actions/upload-artifact@v4
         with:
           name: Image
@@ -66,6 +85,7 @@ jobs:
           if-no-files-found: error
 
       - name: 发布 Release（免登录下载）
+        if: success()
         uses: softprops/action-gh-release@v2
         with:
           tag_name: image-${{ github.run_number }}
