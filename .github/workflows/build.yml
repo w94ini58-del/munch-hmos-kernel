@@ -1,0 +1,66 @@
+name: build-image
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 330
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 装依赖
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq gcc-aarch64-linux-gnu bc bison flex libssl-dev lz4 zstd cpio
+          aarch64-linux-gnu-gcc --version | head -1
+
+      - name: 取内核源码（钉到 71b13e62f）
+        run: |
+          base64 -d kernel.patch.gz.b64 | gunzip > kernel.patch
+          mkdir -p k && cd k
+          git init -q
+          git remote add origin https://github.com/LineageOS/android_kernel_xiaomi_sm8250
+          git fetch --depth 1 origin 71b13e62f057a649b77fe4062feb73ee72ad609c
+          git checkout -q FETCH_HEAD
+          git apply --verbose ../kernel.patch
+          echo '--- 移植产物 ---'
+          ls -l drivers/accesstokenid/ scripts/min-tool-version.sh
+          grep -c access_token include/uapi/linux/android/binder.h
+
+      - name: 合成配置
+        run: |
+          cd k
+          scripts/kconfig/merge_config.sh -m -O out \
+            arch/arm64/configs/vendor/kona-perf_defconfig \
+            arch/arm64/configs/vendor/debugfs.config \
+            arch/arm64/configs/vendor/xiaomi/sm8250-common.config \
+            arch/arm64/configs/vendor/xiaomi/munch.config
+          scripts/config --file out/.config -e ACCESS_TOKENID -e BINDER_SENDER_INFO \
+            -d IKHEADERS -d LOCALVERSION_AUTO --set-str LOCALVERSION -perf
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=out olddefconfig
+          grep -E '^CONFIG_(ACCESS_TOKENID|BINDER_SENDER_INFO|LOCALVERSION)=' out/.config
+          grep -c 'is not set' out/.config || true
+
+      - name: 编译
+        run: |
+          cd k
+          make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=out -j$(nproc) \
+            KCFLAGS="-Wno-error -Wno-format" Image
+          ls -l out/arch/arm64/boot/Image
+          sha256sum out/arch/arm64/boot/Image
+
+      - name: 归档产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: Image
+          path: k/out/arch/arm64/boot/Image
+          if-no-files-found: error
+
+      - name: 发布 Release（免登录下载）
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: image-${{ github.run_number }}
+          name: Image run ${{ github.run_number }}
+          files: k/out/arch/arm64/boot/Image
