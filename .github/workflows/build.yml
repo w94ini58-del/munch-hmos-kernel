@@ -25,7 +25,6 @@ jobs:
           exec > >(tee -a /tmp/build.log) 2>&1
           set -x
           base64 -d kernel.patch.gz.b64 | gunzip > kernel.patch
-          wc -c kernel.patch
           mkdir -p k && cd k
           git init -q
           git remote add origin https://github.com/LineageOS/android_kernel_xiaomi_sm8250
@@ -33,7 +32,6 @@ jobs:
           git checkout -q FETCH_HEAD
           git apply --verbose ../kernel.patch
           ls -l drivers/accesstokenid/ scripts/min-tool-version.sh
-          grep -n 'access_token' include/uapi/linux/android/binder.h | head -5
 
       - name: 合成配置
         run: |
@@ -47,10 +45,14 @@ jobs:
             arch/arm64/configs/vendor/xiaomi/sm8250-common.config \
             arch/arm64/configs/vendor/xiaomi/munch.config
           test -s out/.config
-          scripts/config --file out/.config -e ACCESS_TOKENID -e BINDER_SENDER_INFO \
+          scripts/config --file out/.config \
+            -e ACCESS_TOKENID -e BINDER_SENDER_INFO \
+            -e DEVTMPFS -e DEVTMPFS_MOUNT -e FHANDLE \
+            -e PID_NS -e IPC_NS -e USER_NS -e CGROUP_DEVICE -e NAMESPACES \
             -d IKHEADERS -d LOCALVERSION_AUTO --set-str LOCALVERSION -perf
           make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=out olddefconfig
-          grep -E '^CONFIG_(ACCESS_TOKENID|BINDER_SENDER_INFO|ANDROID_BINDER_IPC|LOCALVERSION)=' out/.config
+          grep -E '^CONFIG_(ACCESS_TOKENID|BINDER_SENDER_INFO|DEVTMPFS|DEVTMPFS_MOUNT|FHANDLE|PID_NS|IPC_NS|USER_NS|CGROUP_DEVICE|NAMESPACES)=' out/.config
+          grep -c 'is not set' out/.config || true
 
       - name: 编译
         run: |
@@ -62,7 +64,7 @@ jobs:
           ls -l out/arch/arm64/boot/Image
           sha256sum out/arch/arm64/boot/Image | tee Image.sha256
 
-      - name: 失败则把日志推进仓库（便于直接看）
+      - name: 失败则把日志推进仓库
         if: failure()
         run: |
           mkdir -p logs
@@ -84,7 +86,7 @@ jobs:
             k/Image.sha256
           if-no-files-found: error
 
-      - name: 发布 Release（免登录下载）
+      - name: 发布 Release
         if: success()
         uses: softprops/action-gh-release@v2
         with:
