@@ -1,0 +1,231 @@
+ut file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/components/disa/dispatcher/src/wlan_disa_ucfg_api.o
+  CC      drivers/staging/qcacld-3.0/components/action_oui/core/src/wlan_action_oui_main.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/components/action_oui/core/src/wlan_action_oui_parse.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/components/action_oui/dispatcher/src/wlan_action_oui_tgt_api.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/components/action_oui/dispatcher/src/wlan_action_oui_ucfg_api.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/global_umac_dispatcher/lmac_if/src/wlan_lmac_if.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/scan/core/src/wlan_scan_cache_db.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/scan/core/src/wlan_scan_11d.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/scan/core/src/wlan_scan_bss_score.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/scan/core/src/wlan_scan_filter.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/scan/core/src/wlan_scan_main.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/scan/core/src/wlan_scan_manager.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/scan/dispatcher/src/wlan_scan_tgt_api.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/scan/dispatcher/src/wlan_scan_ucfg_api.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/scan/dispatcher/src/wlan_scan_api.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/scan/dispatcher/src/wlan_scan_utils_api.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/os_if/linux/scan/src/wlan_cfg80211_scan.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/os_if/linux/wlan_cfg80211.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/scan/src/target_if_scan.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/cmn_services/utils/src/wlan_utility.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/wlan_cfg/wlan_cfg.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/spectral/core/spectral_offload.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/spectral/core/spectral_common.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/spectral/dispatcher/src/wlan_spectral_ucfg_api.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/spectral/dispatcher/src/wlan_spectral_utils_api.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/spectral/dispatcher/src/wlan_spectral_tgt_api.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/os_if/linux/spectral/src/wlan_cfg80211_spectral.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/os_if/linux/spectral/src/os_if_spectral_netlink.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/spectral/target_if_spectral_netlink.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/spectral/target_if_spectral_phyerr.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/spectral/target_if_spectral.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/spectral/target_if_spectral_sim.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/direct_buf_rx/src/target_if_direct_buf_rx_api.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/direct_buf_rx/src/target_if_direct_buf_rx_main.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/wmi/src/wmi_unified_dbr_api.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/wmi/src/wmi_unified_dbr_tlv.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/green_ap/core/src/wlan_green_ap_main.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/green_ap/dispatcher/src/wlan_green_ap_api.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/green_ap/dispatcher/src/wlan_green_ap_ucfg_api.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/green_ap/src/target_if_green_ap.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/cmn_services/crypto/src/wlan_crypto_global_api.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/cmn_services/crypto/src/wlan_crypto_ucfg_api.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/cmn_services/crypto/src/wlan_crypto_main.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/cmn_services/crypto/src/wlan_crypto_obj_mgr.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/umac/cmn_services/crypto/src/wlan_crypto_param_handling.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_main.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_tx.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_tx_desc.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_rx.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_rx_err.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_htt.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_peer.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_rx_desc.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_reo.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_rx_mon_dest.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_rx_mon_status.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_rx_defrag.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_mon_filter.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_stats.o
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/dp/src/target_if_dp.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_tx_flow_control.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/dp/wifi3.0/dp_wdi_event.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx3.0/dp_txrx.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  CC      drivers/staging/qcacld-3.0/core/dp/txrx3.0/dp_rx_thread.o
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+aarch64-linux-gnu-gcc: warning: ../drivers/staging/qcacld-3.0/../qca-wifi-host-cmn/target_if/gpio: linker input file unused because linking not done
+  AR      drivers/staging/qcacld-3.0/built-in.a
+  AR      drivers/staging/built-in.a
+  AR      drivers/built-in.a
+  GEN     .version
+  CHK     include/generated/compile.h
+  AR      built-in.a
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_core.o: in function `fts_wait_tp_to_valid':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_core.c:126: multiple definition of `fts_wait_tp_to_valid'; drivers/input/touchscreen/focaltech_3658u/focaltech_core.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_core.c:107: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_core.o: in function `fts_tp_state_recovery':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_core.c:277: multiple definition of `fts_tp_state_recovery'; drivers/input/touchscreen/focaltech_3658u/focaltech_core.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_core.c:139: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_core.o: in function `fts_reset_proc':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_core.c:300: multiple definition of `fts_reset_proc'; drivers/input/touchscreen/focaltech_3658u/focaltech_core.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_core.c:162: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_core.o: in function `fts_irq_disable':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_core.c:339: multiple definition of `fts_irq_disable'; drivers/input/touchscreen/focaltech_3658u/focaltech_core.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_core.c:175: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_core.o: in function `fts_irq_enable':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_core.c:378: multiple definition of `fts_irq_enable'; drivers/input/touchscreen/focaltech_3658u/focaltech_core.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_core.c:191: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_core.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_core.c:88: multiple definition of `fts_data'; drivers/input/touchscreen/focaltech_3658u/focaltech_core.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_core.c:71: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_ex_fun.o: in function `fts_create_sysfs':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_ex_fun.c:1104: multiple definition of `fts_create_sysfs'; drivers/input/touchscreen/focaltech_3658u/focaltech_ex_fun.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_ex_fun.c:1298: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_ex_fun.o: in function `fts_remove_sysfs':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_ex_fun.c:1127: multiple definition of `fts_remove_sysfs'; drivers/input/touchscreen/focaltech_3658u/focaltech_ex_fun.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_ex_fun.c:1314: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_ex_mode.o: in function `fts_ex_mode_init':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_ex_mode.c:366: multiple definition of `fts_ex_mode_init'; drivers/input/touchscreen/focaltech_3658u/focaltech_ex_mode.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_ex_mode.c:283: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_ex_mode.o: in function `fts_ex_mode_exit':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_ex_mode.c:386: multiple definition of `fts_ex_mode_exit'; drivers/input/touchscreen/focaltech_3658u/focaltech_ex_mode.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_ex_mode.c:303: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_ex_mode.o: in function `fts_ex_mode_recovery':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_ex_mode.c:392: multiple definition of `fts_ex_mode_recovery'; drivers/input/touchscreen/focaltech_3658u/focaltech_ex_mode.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_ex_mode.c:266: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.o: in function `fts_fwupg_reset_in_boot':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.c:562: multiple definition of `fts_fwupg_reset_in_boot'; drivers/input/touchscreen/focaltech_3658u/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_flash.c:630: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.o: in function `fts_fwupg_enter_into_boot':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.c:650: multiple definition of `fts_fwupg_enter_into_boot'; drivers/input/touchscreen/focaltech_3658u/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_flash.c:653: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.o: in function `fts_fwupg_erase':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.c:739: multiple definition of `fts_fwupg_erase'; drivers/input/touchscreen/focaltech_3658u/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_flash.c:746: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.o: in function `fts_fwupg_ecc_cal':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.c:777: multiple definition of `fts_fwupg_ecc_cal'; drivers/input/touchscreen/focaltech_3658u/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_flash.c:783: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.o: in function `fts_flash_write_buf':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.c:863: multiple definition of `fts_flash_write_buf'; drivers/input/touchscreen/focaltech_3658u/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_flash.c:903: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.o: in function `fts_upgrade_bin':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.c:1053: multiple definition of `fts_upgrade_bin'; drivers/input/touchscreen/focaltech_3658u/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_flash.c:1144: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.o: in function `fts_fwupg_upgrade':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.c:1325: multiple definition of `fts_fwupg_upgrade'; drivers/input/touchscreen/focaltech_3658u/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_flash.c:1675: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.o: in function `fts_fwupg_init':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.c:1618: multiple definition of `fts_fwupg_init'; drivers/input/touchscreen/focaltech_3658u/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_flash.c:2068: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.o: in function `fts_fwupg_exit':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.c:1688: multiple definition of `fts_fwupg_exit'; drivers/input/touchscreen/focaltech_3658u/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_flash.c:2135: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.c:69: multiple definition of `fwupgrade'; drivers/input/touchscreen/focaltech_3658u/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_flash.c:70: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.c:64: multiple definition of `upgrade_func_list'; drivers/input/touchscreen/focaltech_3658u/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_flash.c:66: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.c:54: multiple definition of `fw_file3'; drivers/input/touchscreen/focaltech_3658u/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_flash.c:56: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.c:54: multiple definition of `fw_file2'; drivers/input/touchscreen/focaltech_3658u/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_flash.c:56: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_flash.c:46: multiple definition of `fw_file'; drivers/input/touchscreen/focaltech_3658u/focaltech_flash.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_flash.c:48: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_gesture.o: in function `fts_gesture_readdata':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_gesture.c:425: multiple definition of `fts_gesture_readdata'; drivers/input/touchscreen/focaltech_3658u/focaltech_gesture.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_gesture.c:292: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_gesture.o: in function `fts_gesture_recovery':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_gesture.c:496: multiple definition of `fts_gesture_recovery'; drivers/input/touchscreen/focaltech_3658u/focaltech_gesture.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_gesture.c:351: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_gesture.o: in function `fts_gesture_suspend':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_gesture.c:592: multiple definition of `fts_gesture_suspend'; drivers/input/touchscreen/focaltech_3658u/focaltech_gesture.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_gesture.c:364: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_gesture.o: in function `fts_gesture_resume':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_gesture.c:629: multiple definition of `fts_gesture_resume'; drivers/input/touchscreen/focaltech_3658u/focaltech_gesture.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_gesture.c:398: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_gesture.o: in function `fts_gesture_init':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_gesture.c:673: multiple definition of `fts_gesture_init'; drivers/input/touchscreen/focaltech_3658u/focaltech_gesture.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_gesture.c:425: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_gesture.o: in function `fts_gesture_exit':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_gesture.c:730: multiple definition of `fts_gesture_exit'; drivers/input/touchscreen/focaltech_3658u/focaltech_gesture.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_gesture.c:470: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.o: in function `sys_delay':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.c:138: multiple definition of `sys_delay'; drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.c:58: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.o: in function `fts_malloc':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.c:156: multiple definition of `fts_malloc'; drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.c:71: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.o: in function `fts_free_proc':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.c:161: multiple definition of `fts_free_proc'; drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.c:76: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.o: in function `enter_work_mode':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.c:218: multiple definition of `enter_work_mode'; drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.c:264: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.o: in function `enter_factory_mode':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.c:255: multiple definition of `enter_factory_mode'; drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.c:303: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.o: in function `read_mass_data':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.c:321: multiple definition of `read_mass_data'; drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.c:348: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.o: in function `wait_state_update':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.c:463: multiple definition of `wait_state_update'; drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.c:453: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.o: in function `get_cb_incell':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.c:552: multiple definition of `get_cb_incell'; drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.c:652: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.o: in function `fts_test_init':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.c:1781: multiple definition of `fts_test_init'; drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.c:2469: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.o: in function `fts_test_exit':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.c:1808: multiple definition of `fts_test_exit'; drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test.c:2511: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test.c:51: multiple definition of `ic_types'; drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test_ini.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test_ini.c:20: first defined here
+aarch64-linux-gnu-ld: drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test_ini.o: in function `fts_test_get_testparam_from_ini':
+/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_touch_mi/focaltech_test/focaltech_test_ini.c:564: multiple definition of `fts_test_get_testparam_from_ini'; drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test_ini.o:/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out/../drivers/input/touchscreen/focaltech_3658u/focaltech_test/focaltech_test_ini.c:1250: first defined here
+make[1]: *** [/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/Makefile:1214: vmlinux] Error 1
+make[1]: Leaving directory '/home/runner/work/munch-hmos-kernel/munch-hmos-kernel/k/out'
+make: *** [Makefile:153: sub-make] Error 2
+run_number=8 commit=d2bf66ba915da25ff047f05b10caaaa4de69e4e3
