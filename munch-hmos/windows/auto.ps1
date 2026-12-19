@@ -1,12 +1,13 @@
 param(
   [string]$Img = 'boot-v25.img',
+  [string]$Fallback = '',
   [int]$WatchSeconds = 420,
   [int]$MaxRuns = 2
 )
 
 # 无人值守上机状态机
 # 设计原则：本脚本只做"读状态 + 推镜像 + 抓日志"，绝不向设备发送任何复位/关机指令。
-# 设备侧自愈：v25 起 OHOS init 与宿主同 PID 命名空间，它要重启就真能重启；另有 420s 兜底看门狗。
+# 设备侧自愈：镜像内 900s 硬超时看门狗 + ohos_boot 返回后 60s 自愈重启。
 
 $base = 'C:\Users\Admin\munch-flash'
 $b    = Join-Path $base 'bin'
@@ -17,6 +18,7 @@ $log  = Join-Path $base 'autopilot.log'
 # 只认这一台：K40S(munch) 序列号。桌上可能插着别的设备（例如 OpenDuet 的 UEFI000001），
 # 不加过滤就会把 adb reboot bootloader 打到别人身上。
 $Serial = '21181a0d'
+$script:PwshExe = 'C:\Users\Admin\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\pwsh\pwsh.exe'
 $script:ForeignSeen = ''
 
 # ---- 单实例锁：绝不允许两个 autopilot 同时抢 COM 口/抢 fastboot ----
@@ -81,22 +83,18 @@ function Capture-Log([string]$port, [int]$seconds, [string]$outFile) {
 }
 
 function Judge-Log([string]$out) {
-  $txt = ''
-  if (Test-Path -LiteralPath $out) { $txt = Get-Content -LiteralPath $out -Raw -Encoding UTF8 }
-  if ($txt -match 'erofs 已挂到 /hos') { Log '  判定: erofs 挂载 OK' }
-  if ($txt -match 'init 已 fork') { Log '  判定: 原生 init 已被拉起' }
-  if ($txt -match '\[hello-svc\]') { Log '  判定: 达标 —— init 成功拉起了我们的服务（用户态跑通）' }
-  if ($txt -match '\[probe') { Log '  判定: 探针有输出' }
-  if ($txt -match 'init 退出|被信号') { Log '  判定: 原生 init 死掉（见日志退出码/信号）' }
-  $ms = [regex]::Matches($txt, 'init 存活 (\d+)s')
-  if ($ms.Count -gt 0) {
-    $mx = 0
-    foreach ($m in $ms) { $v = [int]$m.Groups[1].Value; if ($v -gt $mx) { $mx = $v } }
-    Log "  判定: init 存活至 ${mx}s"
-  }
+  # 老版本的判定串（[hello-svc]/init 已 fork/erofs 已挂到 /hos）对 v50+ 镜像已全部失效，
+  # 改为直接调用 judge.ps1 —— 它的判据经过合成日志三分支实测。
+  $jp = Join-Path $base 'judge.ps1'
+  if (-not (Test-Path -LiteralPath $jp)) { Log '  (judge.ps1 缺失，跳过判读)'; return $false }
+  $verdict = & $script:PwshExe -NoProfile -ExecutionPolicy Bypass -File $jp $out 2>&1
+  $sum = $verdict | Where-Object { $_ -match '^\s+(samgr|参数权限|用户态)\s+:' }
+  foreach ($l in $sum) { Log ('  ' + ($l -replace '\s+$','')) }
+  return (($verdict | Where-Object { $_ -match 'samgr\s+:\s+\[OK\]' } | Measure-Object).Count -gt 0)
 }
-
-Log "=== autopilot 启动 img=$Img watch=${WatchSeconds}s maxRuns=$MaxRuns ==="
+Log "=== autopilot 启动 img=$Img fallback=$Fallback watch=${WatchSeconds}s maxRuns=$MaxRuns ==="
+$curImg = $Img          # 当前在用镜像。缺这一行 fastboot 会拿到目录路径，整轮必然 FAILED
+$script:failStreak = 0
 $run = 0
 $lastKernelPing = (Get-Date).AddMinutes(-10)
 
@@ -119,8 +117,8 @@ while ($true) {
       $run++
       $stamp = (Get-Date).ToString('MMdd-HHmmss')
       $out = Join-Path $base ("auto-run-$run-$stamp.log")
-      Log "→ fastboot boot $Img（第 $run 轮）"
-      $fbOut = & $fb -s $Serial boot (Join-Path $base $Img) 2>&1
+      Log "→ fastboot boot $curImg（第 $run 轮）"
+      $fbOut = & $fb -s $Serial boot (Join-Path $base $curImg) 2>&1
       $tail = $fbOut | Where-Object { $_ -match 'OKAY|FAILED|Finished|Booting|Sending' }
       foreach ($l in $tail) { Log ("  fb: " + $l) }
       $port = $null
@@ -128,7 +126,19 @@ while ($true) {
       if ($port) {
         Log "→ 串口 $port 已枚举，抓 ${WatchSeconds}s → $out"
         Capture-Log $port $WatchSeconds $out
-        Judge-Log $out
+        $passed = Judge-Log $out
+        if ($passed) {
+          Log '  ✅ 本轮达标（samgr 已常驻）'
+          $script:failStreak = 0
+        } else {
+          $script:failStreak++
+          Log "  ✗ 本轮未达标（连续 $($script:failStreak) 轮）"
+          if ($Fallback -and $script:failStreak -ge 2 -and $curImg -ne $Fallback) {
+            $curImg = $Fallback
+            $script:failStreak = 0
+            Log "  → 连续 2 轮未达标，自动切换镜像到 $curImg"
+          }
+        }
       } else {
         Log '→ 90s 内串口未枚举，设备可能已回落原系统'
       }
@@ -141,12 +151,10 @@ while ($true) {
     }
     default {
       if (((Get-Date) - $lastKernelPing).TotalSeconds -ge 300) {
-        Log '→ 设备不在任何模式（无 fastboot/adb/串口），需人工长按电源键一次'
+        Log '→ 设备不在线（无 fastboot/adb/串口），继续等待上线'
         $lastKernelPing = Get-Date
       }
       Start-Sleep -Seconds 10
     }
   }
 }
-
-
