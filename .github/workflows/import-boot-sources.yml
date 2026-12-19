@@ -1,7 +1,7 @@
 name: import-boot-sources
 
 # 把 munch-hmos 的源码快照导入仓库 munch-hmos/ 目录，作为可追溯备份。
-# 快照由云主机打包，tar 内已含 boot/init、userland/userland 脚本、evidence。
+# 快照由云主机打包；auto.ps1 单独从 Windows 侧上传（它只活在手机那台 PC 上）。
 on:
   push:
     paths:
@@ -25,6 +25,13 @@ jobs:
           tar xzf /tmp/src.tgz -C .
           find munch-hmos -type f | sort
 
+      - name: 取 auto.ps1（无人值守状态机）
+        run: |
+          set -e
+          mkdir -p munch-hmos/windows
+          curl -fsSL --retry 3 --connect-timeout 15 --max-time 120 -o munch-hmos/windows/auto.ps1 https://aka.doubaocdn.com/s/AVDGOHvdUf
+          wc -l munch-hmos/windows/auto.ps1
+
       - name: 提交
         run: |
           set -e
@@ -32,5 +39,5 @@ jobs:
           git config user.email 'bot@users.noreply.github.com'
           git add munch-hmos
           if git diff --cached --quiet; then echo '内容无变化，跳过提交'; exit 0; fi
-          git commit -m 'import: munch-hmos 源码快照 2026-12-19（v33 init / ffrt shim / 离线验证）'
+          git commit -m 'import: munch-hmos 源码快照 2026-12-19（v33 init / ffrt shim / auto.ps1）'
           git push
