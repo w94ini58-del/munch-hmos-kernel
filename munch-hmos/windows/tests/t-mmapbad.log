@@ -1,0 +1,8 @@
+[binder] binderfs 挂载失败 errno=19 No such device
+[binder] /dev/binder 可用，BINDER_VERSION rc=0 protocol=8 模式 0666
+[binder] mmap 1040384 失败 errno=12 Cannot allocate memory（samgr 会挂这里）
+[hello2] binder 探针：open ok，BINDER_VERSION rc=0 protocol=8
+[hello2] binder 探针：mmap 1040384 失败 errno=12 Cannot allocate memory
+SAMGR: main called
+Child process samgr(pid 26) exit with code : 255
+[hello] 心跳 #20（init 拉起的服务存活 60 秒）

@@ -1,0 +1,7 @@
+[binder] binderfs 已挂载到 /dev/binderfs
+[binder] /dev/binder 可用，BINDER_VERSION rc=0 protocol=8 模式 0666
+[binder] mmap 1040384 ok → samgr 三条件齐
+SAMGR: main called
+SAMGR: set samgr ready ret : succeed
+Child process samgr(pid 3) exit with code : 1
+[hello] 心跳 #25（init 拉起的服务存活 75 秒）

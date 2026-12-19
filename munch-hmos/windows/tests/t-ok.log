@@ -1,0 +1,10 @@
+[binder] binderfs 已挂载到 /dev/binderfs
+[binder] 已建链接 /dev/binder -> /dev/binderfs/binder
+[binder] /dev/binder 可用，BINDER_VERSION rc=0 protocol=8 模式 0666
+[binder] mmap 1040384 ok → samgr 三条件齐
+[hello2] binder 探针：open ok，BINDER_VERSION rc=0 protocol=8
+[hello2] binder 探针：mmap 1040384 ok（addr=0x7f00000000）→ samgr 三条件齐
+SAMGR: main called
+SAMGR: set samgr ready ret : succeed
+[hello] 心跳 #30（init 拉起的服务存活 90 秒）
+[hello2] 心跳 #30（init 拉起的服务存活 90 秒）
