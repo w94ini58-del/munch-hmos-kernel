@@ -57,14 +57,15 @@ jobs:
             -e USB_GADGET -e USB_CONFIGFS -e USB_CONFIGFS_ACM -e USB_DWC3 \
             -e TOUCHSCREEN_FOCALTECH_3658U -e INPUT_EVDEV -e INPUT_MT \
             -d TOUCHSCREEN_FTS_MI -d TOUCHSCREEN_FTS_FOD \
+            -e EROFS_FS -e EROFS_FS_ZIP -e EROFS_FS_ZIP_LZMA -e EROFS_FS_ZIP_DEFLATE \
+            -e BLK_DEV_LOOP -e BLK_DEV_RAM \
             -e CMDLINE_EXTEND \
             --set-str CMDLINE "console=tty0 console=ttyGS0,115200n8 loglevel=7 ignore_loglevel panic=300 ramoops_memreserve=4M cgroup_disable=pressure" \
             -d IKHEADERS -d LOCALVERSION_AUTO --set-str LOCALVERSION -perf
           make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=out olddefconfig
-          grep -E '^CONFIG_(ACCESS_TOKENID|BINDER_SENDER_INFO|DEVTMPFS|FHANDLE|PID_NS|USER_NS|CGROUP_DEVICE|DRM_FBDEV_EMULATION|FRAMEBUFFER_CONSOLE|VT|FONT_8x16|BLK_DEV_INITRD|USB_CONFIGFS|USB_CONFIGFS_ACM|TOUCHSCREEN_FOCALTECH_3658U|INPUT_EVDEV|CMDLINE)=' out/.config || true
-          echo '--- 触控符号实况 ---'
-          scripts/config --file out/.config --state TOUCHSCREEN_FOCALTECH_3658U || true
-          scripts/config --file out/.config --state TOUCHSCREEN_FTS_MI || true
+          grep -E '^CONFIG_(ACCESS_TOKENID|BINDER_SENDER_INFO|DEVTMPFS|FHANDLE|PID_NS|USER_NS|CGROUP_DEVICE|DRM_FBDEV_EMULATION|FRAMEBUFFER_CONSOLE|VT|FONT_8x16|BLK_DEV_INITRD|USB_CONFIGFS|USB_CONFIGFS_ACM|TOUCHSCREEN_FOCALTECH_3658U|INPUT_EVDEV|EROFS_FS|CMDLINE)=' out/.config || true
+          echo '--- 触控/EROFS 符号实况 ---'
+          for s in TOUCHSCREEN_FOCALTECH_3658U TOUCHSCREEN_FTS_MI EROFS_FS EROFS_FS_ZIP EROFS_FS_ZIP_LZMA; do scripts/config --file out/.config --state $s || true; done
           echo '--- CONFIG_CMDLINE 实际值 ---'
           scripts/config --file out/.config --state CMDLINE || true
           scripts/config --file out/.config --state CMDLINE_EXTEND || true
@@ -77,7 +78,8 @@ jobs:
           make ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- O=out -j$(nproc) \
             KCFLAGS="-Wno-error -Wno-format" Image
           ls -l out/arch/arm64/boot/Image
-          ls -l out/drivers/input/touchscreen/focaltech_3658u/*.o | head -5
+          ls -l out/drivers/input/touchscreen/focaltech_3658u/*.o | head -3
+          ls -l out/fs/erofs/*.o | head -3 || true
           sha256sum out/arch/arm64/boot/Image | tee Image.sha256
 
       - name: 编极简 initramfs（不依赖任何 Android 用户态）
@@ -90,7 +92,6 @@ jobs:
           cd ir && find . | cpio -o -H newc --owner 0:0 --reproducible 2>/dev/null | gzip -9 > ../initramfs.cpio.gz
           cd ..
           ls -l initramfs.cpio.gz
-          gzip -dc initramfs.cpio.gz | cpio -t
 
       - name: 失败则把日志推进仓库
         if: failure()
