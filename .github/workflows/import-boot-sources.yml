@@ -1,0 +1,36 @@
+name: import-boot-sources
+
+# 把 munch-hmos 的源码快照导入仓库 munch-hmos/ 目录，作为可追溯备份。
+# 快照由云主机打包，tar 内已含 boot/init、userland/userland 脚本、evidence。
+on:
+  push:
+    paths:
+      - '.github/workflows/import-boot-sources.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 下载快照并校验
+        run: |
+          set -e
+          curl -fsSL --retry 3 --connect-timeout 15 --max-time 300 -o /tmp/src.tgz https://aka.doubaocdn.com/s/hqSEFNRRtU
+          echo '6c399c8edcc5f08728aa839b8f6b540dc68707de7bbebd3909ce1fc5651466c4  /tmp/src.tgz' | sha256sum -c -
+          tar xzf /tmp/src.tgz -C .
+          find munch-hmos -type f | sort
+
+      - name: 提交
+        run: |
+          set -e
+          git config user.name 'munch-hmos bot'
+          git config user.email 'bot@users.noreply.github.com'
+          git add munch-hmos
+          if git diff --cached --quiet; then echo '内容无变化，跳过提交'; exit 0; fi
+          git commit -m 'import: munch-hmos 源码快照 2026-12-19（v33 init / ffrt shim / 离线验证）'
+          git push
