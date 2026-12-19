@@ -11,13 +11,13 @@ on:
         required: true
         default: 'v34'
       image_url:
-        description: '内核 Image 的下载直链（4.19.325 + binder 补丁）'
+        description: '内核 Image 直链（4.19.325 + binder 补丁）'
         required: true
       stock_url:
-        description: 'stock boot.img 的下载直链（munch，128MB）'
+        description: 'stock boot.img 直链（munch，必须正好 134217728 字节）'
         required: true
       stage_url:
-        description: 'stage2（裁剪后的鸿蒙 userland）tar.gz 直链；解包后应含 system/'
+        description: 'stage2 tar.gz 直链（解包后顶层就是 system/）'
         required: true
       cmdline:
         description: 'boot.img 头里的 cmdline'
@@ -40,17 +40,18 @@ jobs:
           sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
             gcc-aarch64-linux-gnu linux-libc-dev-arm64-cross erofs-utils cpio
           aarch64-linux-gnu-gcc --version | head -1
-          mkfs.erofs -V | head -1
+          mkfs.erofs --help 2>&1 | head -2
 
       - name: 取三份输入
         run: |
           set -e
           mkdir -p in
-          curl -fsSL --retry 3 --connect-timeout 15 --max-time 900 -o in/Image      "${{ inputs.image_url }}"
-          curl -fsSL --retry 3 --connect-timeout 15 --max-time 900 -o in/stock.img  "${{ inputs.stock_url }}"
-          curl -fsSL --retry 3 --connect-timeout 15 --max-time 900 -o in/stage.tgz  "${{ inputs.stage_url }}"
+          curl -fsSL --retry 3 --connect-timeout 15 --max-time 900 -o in/Image     "${{ inputs.image_url }}"
+          curl -fsSL --retry 3 --connect-timeout 15 --max-time 900 -o in/stock.img "${{ inputs.stock_url }}"
+          curl -fsSL --retry 3 --connect-timeout 15 --max-time 900 -o in/stage.tgz "${{ inputs.stage_url }}"
           ls -l in
-          test $(stat -c%s in/stock.img) -eq 134217728
+          test "$(stat -c%s in/stock.img)" -eq 134217728
+          tar tzf in/stage.tgz | head -5
 
       - name: 编 init（静态 aarch64）
         run: |
@@ -68,12 +69,10 @@ jobs:
         run: |
           set -e
           mkdir -p stage && tar xzf in/stage.tgz -C stage
-          # 允许 tar 顶层直接是 system/ 或包了一层目录
-          if [ ! -d stage/system ]; then top=$(find stage -maxdepth 2 -name system -type d | head -1); mv "$(dirname $top)"/* stage/ 2>/dev/null || true; fi
           test -d stage/system
           ls stage/system/bin | head -20
           mkfs.erofs -zlz4hc -T 0 --all-root ohos.erofs stage
-          # test.erofs：只用来证明内核能挂 erofs 的最小镜像
+          # test.erofs：只为证明内核能把 erofs 挂起来，内容无关紧要
           mkdir -p tiny && echo munch > tiny/hello
           mkfs.erofs -T 0 --all-root test.erofs tiny
           mkdir -p rd
@@ -93,7 +92,7 @@ jobs:
         run: |
           set -e
           python3 munch-hmos/userland/check-boot.py boot-${{ inputs.version }}.img | tee check.log
-          fsck.erofs ohos.erofs
+          fsck.erofs ohos.erofs && echo erofs_ok
 
       - uses: actions/upload-artifact@v4
         with:
