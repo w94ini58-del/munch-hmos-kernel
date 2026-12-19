@@ -1,0 +1,106 @@
+name: build-boot-image
+
+# 云端出一只可直接 `fastboot boot` 的 boot.img：
+#   Image + stock boot.img + stage2(裁剪 userland) 三份输入 → 编 init → 打 erofs → 拼 ramdisk → 打包 → 自检 → 传 artifact
+# 设计成 workflow_dispatch，输入全是 URL，不用往仓库塞几十 MB 的二进制。
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: '版本号（如 v33）'
+        required: true
+        default: 'v34'
+      image_url:
+        description: '内核 Image 的下载直链（4.19.325 + binder 补丁）'
+        required: true
+      stock_url:
+        description: 'stock boot.img 的下载直链（munch，128MB）'
+        required: true
+      stage_url:
+        description: 'stage2（裁剪后的鸿蒙 userland）tar.gz 直链；解包后应含 system/'
+        required: true
+      cmdline:
+        description: 'boot.img 头里的 cmdline'
+        required: false
+        default: 'console=tty0 console=ttyGS0,115200n8 loglevel=8 ignore_loglevel panic=300 munch_hdr=1 ohos.boot.hardware=munch ohos.boot.slot=_a default_boot_device=/dev/block/by-name/super'
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 装工具链
+        run: |
+          set -e
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            gcc-aarch64-linux-gnu linux-libc-dev-arm64-cross erofs-utils cpio
+          aarch64-linux-gnu-gcc --version | head -1
+          mkfs.erofs -V | head -1
+
+      - name: 取三份输入
+        run: |
+          set -e
+          mkdir -p in
+          curl -fsSL --retry 3 --connect-timeout 15 --max-time 900 -o in/Image      "${{ inputs.image_url }}"
+          curl -fsSL --retry 3 --connect-timeout 15 --max-time 900 -o in/stock.img  "${{ inputs.stock_url }}"
+          curl -fsSL --retry 3 --connect-timeout 15 --max-time 900 -o in/stage.tgz  "${{ inputs.stage_url }}"
+          ls -l in
+          test $(stat -c%s in/stock.img) -eq 134217728
+
+      - name: 编 init（静态 aarch64）
+        run: |
+          set -e
+          B=munch-hmos/boot
+          aarch64-linux-gnu-gcc -static -O2 \
+            -o out-init \
+            $B/init-v11.c $B/drm-paint9.c $B/touch-read.c \
+            $B/binder-test.c $B/erofs-test.c $B/ohos-boot.c
+          aarch64-linux-gnu-strip -s out-init || true
+          ls -l out-init
+          file out-init
+
+      - name: 打 erofs 与 ramdisk
+        run: |
+          set -e
+          mkdir -p stage && tar xzf in/stage.tgz -C stage
+          # 允许 tar 顶层直接是 system/ 或包了一层目录
+          if [ ! -d stage/system ]; then top=$(find stage -maxdepth 2 -name system -type d | head -1); mv "$(dirname $top)"/* stage/ 2>/dev/null || true; fi
+          test -d stage/system
+          ls stage/system/bin | head -20
+          mkfs.erofs -zlz4hc -T 0 --all-root ohos.erofs stage
+          # test.erofs：只用来证明内核能挂 erofs 的最小镜像
+          mkdir -p tiny && echo munch > tiny/hello
+          mkfs.erofs -T 0 --all-root test.erofs tiny
+          mkdir -p rd
+          cp out-init rd/init && chmod 755 rd/init
+          cp test.erofs ohos.erofs rd/
+          ( cd rd && find . -depth -print | cpio -o -H newc --quiet | gzip -9 ) > initramfs.cpio.gz
+          ls -l initramfs.cpio.gz ohos.erofs test.erofs
+
+      - name: 打包 boot.img
+        run: |
+          set -e
+          python3 munch-hmos/tools/pack-boot.py in/stock.img in/Image boot-${{ inputs.version }}.img \
+            --ramdisk initramfs.cpio.gz --cmdline "${{ inputs.cmdline }}" | tee pack.log
+          sha256sum boot-${{ inputs.version }}.img | tee sha256.txt
+
+      - name: 独立核查
+        run: |
+          set -e
+          python3 munch-hmos/userland/check-boot.py boot-${{ inputs.version }}.img | tee check.log
+          fsck.erofs ohos.erofs
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: boot-${{ inputs.version }}
+          path: |
+            boot-${{ inputs.version }}.img
+            sha256.txt
+            check.log
+            pack.log
+          retention-days: 14
