@@ -1,0 +1,26 @@
+12-19 05:55:10.000  IsDeveloperMode: 0
+12-19 05:55:10.002  IsFansStage: 0
+12-19 05:55:10.002  Begin to hilogd !
+12-19 05:55:10.009  Insert failed, msg.type: 0
+12-19 05:55:10.009  Insert failed, msg.type: 1
+12-19 05:55:10.009  Insert failed, msg.type: 3
+12-19 05:55:10.010  Insert failed, msg.type: 4
+12-19 05:55:10.010  Insert failed, msg.type: 5
+12-19 05:55:10.047  RegisterWatcher: retry over count for hilog.diagnosis.state
+12-19 05:55:10.869  ParseJson error, root is null!
+12-19 05:55:10.872  GetSystemNanos start: 1797659710871962157
+12-19 05:55:10.876  Begin to listen !
+12-19 05:55:10.883  Insert failed, msg.type: 0
+12-19 05:55:10.884  Insert failed, msg.type: 1
+12-19 05:55:10.884  Insert failed, msg.type: 3
+12-19 05:55:10.884  Insert failed, msg.type: 4
+12-19 05:55:10.886  CurrentVersion is 
+12-19 05:55:10.887  Insert failed, msg.type: 5
+12-19 05:55:10.889  RegisterWatcher: retry over count for persist.hiviewdfx.priv.diagnosis.hilog.switch
+12-19 05:55:10.893  Start restoring persist jobs!
+12-19 05:55:10.893  Finished restoring persist jobs!
+12-19 05:55:10.896  Server started to listen !
+12-19 05:55:10.898  success to create ReportLoopCallBack!
+12-19 05:55:10.898  Server started to listen !
+12-19 05:55:10.993  GetSystemNanos end: 1797659710993897692 1
+12-19 05:55:10.995  Server started to listen !

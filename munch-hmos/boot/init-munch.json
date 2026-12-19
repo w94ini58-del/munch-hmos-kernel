@@ -1,0 +1,78 @@
+{
+    "jobs" : [{
+            "name" : "pre-init",
+            "cmds" : [
+                "mkdir /data",
+                "chmod 0771 /data",
+                "mkdir /data/log 0775 logd log",
+                "mkdir /data/log/hilog 0755 logd log",
+                "write /proc/sys/net/unix/max_dgram_qlen 600",
+                "start hilogd"
+            ]
+        }, {
+            "name" : "init",
+            "cmds" : [
+                "start hello",
+                "start hello2"
+            ]
+        }
+    ],
+    "services" : [{
+            "name" : "hilogd",
+            "path" : ["/system/bin/hilogd"],
+            "uid" : "logd",
+            "gid" : ["log", "system"],
+            "sandbox" : 0,
+            "file" : ["/dev/kmsg rd 0640 logd log"],
+            "socket" : [{
+                    "name" : "hilogInput",
+                    "family" : "AF_UNIX",
+                    "type" : "SOCK_DGRAM",
+                    "protocol" : "default",
+                    "permissions" : "0222",
+                    "uid" : "logd",
+                    "gid" : "log",
+                    "option" : ["SOCKET_OPTION_PASSCRED"]
+                }, {
+                    "name" : "hilogOutput",
+                    "family" : "AF_UNIX",
+                    "type" : "SOCK_SEQPACKET",
+                    "protocol" : "default",
+                    "permissions" : "0666",
+                    "uid" : "logd",
+                    "gid" : "log",
+                    "option" : ["SOCKET_OPTION_PASSCRED"]
+                }, {
+                    "name" : "hilogControl",
+                    "family" : "AF_UNIX",
+                    "type" : "SOCK_SEQPACKET",
+                    "protocol" : "default",
+                    "permissions" : "0660",
+                    "uid" : "logd",
+                    "gid" : "log",
+                    "option" : []
+                }],
+            "start-mode" : "condition"
+        }, {
+            "name" : "hello",
+            "path" : ["/system/bin/hello"],
+            "uid" : "root",
+            "gid" : ["root"],
+            "once" : 0,
+            "importance" : 0,
+            "critical" : 0,
+            "sandbox" : 0,
+            "start-mode" : "condition"
+        }, {
+            "name" : "hello2",
+            "path" : ["/system/bin/hello2"],
+            "uid" : "root",
+            "gid" : ["root"],
+            "once" : 0,
+            "importance" : 0,
+            "critical" : 0,
+            "sandbox" : 0,
+            "start-mode" : "condition"
+        }
+    ]
+}
